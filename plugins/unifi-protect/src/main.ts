@@ -8,7 +8,7 @@ import { UnifiCamera } from "./camera";
 import { debounceFingerprintDetected, debounceMotionDetected } from "./camera-sensors";
 import { UnifiLight } from "./light";
 import { UnifiLock } from "./lock";
-import { UnifiSensor } from "./sensor";
+import { UnifiSensor, getSensorInterfaces } from "./sensor";
 import { ProtectApi, ProtectCameraConfigInterface, ProtectEventAddInterface, ProtectEventPacket } from "./unifi-protect";
 
 const httpsAgent = new https.Agent({
@@ -432,15 +432,7 @@ export class UnifiProtect extends ScryptedDeviceBase implements Settings, Device
                     version: sensor.hardwareRevision,
                     serialNumber: sensor.id,
                 },
-                interfaces: [
-                    // todo light sensor
-                    ScryptedInterface.Thermometer,
-                    ScryptedInterface.HumiditySensor,
-                    ScryptedInterface.AudioSensor,
-                    ScryptedInterface.BinarySensor,
-                    ScryptedInterface.MotionSensor,
-                    ScryptedInterface.FloodSensor,
-                ],
+                interfaces: getSensorInterfaces(sensor),
                 type: ScryptedDeviceType.Sensor,
             };
 
